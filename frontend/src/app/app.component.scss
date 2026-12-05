@@ -1,0 +1,39 @@
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+
+  .inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+
+  a {
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+
+    &.active {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+  }
+}
