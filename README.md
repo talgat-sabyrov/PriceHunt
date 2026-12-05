@@ -131,4 +131,6 @@ History is a query over `SupplierResponses` joined to `Searches`. The date filte
 
 ## AI usage
 
-Claude (via Claude Code) was used to scaffold the solution, write most of the code in both projects, and draft this README. I reviewed the design and code, ran both apps, and checked the timeout, cancellation and history behaviour by hand.
+- Claude (Claude Code): scaffolded the solution, wrote most of the code in both projects, and drafted this README, working from a plan I gave it.
+- My part: I chose the architecture (layered class libraries, SignalR streaming, SQLite with EF Core migrations), reviewed every change, and steered fixes where the AI got it wrong.
+- Verification: ran both apps, tested timeout, cancellation and history by hand, and added unit tests for the search handler, suppliers and validator.
