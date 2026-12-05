@@ -1,0 +1,101 @@
+<section class="card">
+  <form [formGroup]="filters" (ngSubmit)="apply()" class="filters">
+    <div class="row">
+      <label class="field">
+        <span>Start date</span>
+        <input type="date" formControlName="startDate" />
+      </label>
+      <label class="field">
+        <span>End date</span>
+        <input type="date" formControlName="endDate" />
+        @if (filters.hasError('dateRange')) {
+          <small class="err">Must be after start date</small>
+        }
+      </label>
+      <label class="field">
+        <span>From</span>
+        <input type="text" formControlName="fromLocation" placeholder="Any" />
+      </label>
+      <label class="field">
+        <span>To</span>
+        <input type="text" formControlName="toLocation" placeholder="Any" />
+      </label>
+    </div>
+
+    <div class="field">
+      <span>Suppliers</span>
+      <app-supplier-picker [suppliers]="suppliers()" [(selected)]="selectedSuppliers" />
+    </div>
+
+    <div class="actions">
+      <label class="inline">
+        <input type="checkbox" formControlName="includeFailed" />
+        Show failed and unanswered requests
+      </label>
+      <span class="spacer"></span>
+      <button type="button" (click)="reset()">Reset</button>
+      <button type="submit" class="primary" [disabled]="filters.invalid">Apply</button>
+    </div>
+  </form>
+</section>
+
+@if (error()) {
+  <div class="alert">{{ error() }}</div>
+}
+
+<section class="card table-card">
+  <div class="table-wrap" [class.loading]="loading()">
+    <table>
+      <thead>
+        <tr>
+          @for (col of columns; track col.key) {
+            <th (click)="sort(col.key)" [class.active]="sortBy() === col.key">
+              {{ col.label }} <span class="sort">{{ sortIcon(col.key) }}</span>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.id) {
+          <tr [class.failed]="row.outcome !== 'Success'">
+            <td>{{ row.date | date: 'dd MMM yyyy, HH:mm:ss' }}</td>
+            <td>
+              {{ row.fromLocation }} → {{ row.toLocation }}
+              <small class="muted">{{ row.travelFrom | date: 'dd MMM' }} – {{ row.travelTo | date: 'dd MMM' }}</small>
+            </td>
+            <td>{{ row.supplierName }}</td>
+            <td class="num">
+              @if (row.price !== null) {
+                {{ row.price | number: '1.2-2' }}
+              } @else {
+                <span class="tag">{{ row.outcome === 'Failed' ? 'Failed' : 'No response' }}</span>
+              }
+            </td>
+            <td class="num">
+              {{ row.responseTimeMs !== null ? (row.responseTimeMs | number) + ' ms' : '–' }}
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty">{{ loading() ? 'Loading...' : 'Nothing found for these filters.' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <span class="muted">{{ totalCount() }} records</span>
+    <span class="spacer"></span>
+    <select [value]="pageSize()" (change)="changePageSize($any($event.target).value)">
+      @for (size of pageSizes; track size) {
+        <option [value]="size">{{ size }} / page</option>
+      }
+    </select>
+    <button type="button" (click)="goTo(page() - 1)" [disabled]="page() === 1">‹</button>
+    @for (p of pageNumbers(); track p) {
+      <button type="button" (click)="goTo(p)" [class.primary]="p === page()">{{ p }}</button>
+    }
+    <button type="button" (click)="goTo(page() + 1)" [disabled]="page() === totalPages()">›</button>
+  </div>
+</section>

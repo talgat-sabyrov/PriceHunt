@@ -1,0 +1,87 @@
+<section class="card">
+  <form [formGroup]="form" (ngSubmit)="search()" class="search-form">
+    <div class="row">
+      <label class="field">
+        <span>From</span>
+        <input type="text" formControlName="fromLocation" placeholder="e.g. Almaty" />
+        @if (form.controls.fromLocation.touched && form.controls.fromLocation.invalid) {
+          <small class="err">Required</small>
+        }
+      </label>
+      <label class="field">
+        <span>To</span>
+        <input type="text" formControlName="toLocation" placeholder="e.g. Berlin" />
+        @if (form.controls.toLocation.touched && form.controls.toLocation.invalid) {
+          <small class="err">Required</small>
+        }
+      </label>
+      <label class="field">
+        <span>From date</span>
+        <input type="date" formControlName="fromDate" />
+      </label>
+      <label class="field">
+        <span>To date</span>
+        <input type="date" formControlName="toDate" />
+        @if (form.hasError('dateRange')) {
+          <small class="err">Must be after from date</small>
+        }
+      </label>
+    </div>
+
+    <div class="field">
+      <span>Suppliers</span>
+      <app-supplier-picker [suppliers]="suppliers()" [(selected)]="selectedSuppliers" />
+      @if (selectedSuppliers().length === 0 && suppliers().length > 0) {
+        <small class="err">Pick at least one supplier</small>
+      }
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="primary">{{ isRunning() ? 'New search' : 'Search' }}</button>
+      @if (isRunning()) {
+        <button type="button" (click)="stop()">Stop</button>
+      }
+    </div>
+  </form>
+</section>
+
+@if (error()) {
+  <div class="alert">{{ error() }}</div>
+}
+
+@if (state() !== 'idle' && state() !== 'error') {
+  <section class="card">
+    <div [class]="'status ' + state()">
+      @if (isRunning()) {
+        <span class="spinner"></span>
+      }
+      <span>{{ statusText() }}</span>
+      <div class="progress">
+        <div class="bar" [style.width.%]="total() ? (responded() / total()) * 100 : 0"></div>
+      </div>
+    </div>
+
+    @if (results().length === 0) {
+      <p class="muted">{{ isRunning() ? 'Waiting for the first prices...' : 'No prices received.' }}</p>
+    }
+
+    <div class="results" [style.height.px]="results().length * rowHeight">
+      @for (row of results(); track row.supplierCode; let i = $index) {
+        <div class="result" [class.best]="i === 0" [style.transform]="'translateY(' + i * rowHeight + 'px)'">
+          <span class="rank">#{{ i + 1 }}</span>
+          <span class="name">{{ row.supplierName }}</span>
+          <span class="time">{{ row.responseTimeMs / 1000 | number: '1.1-1' }}s</span>
+          <span class="price">{{ row.price | number: '1.2-2' }} USD</span>
+        </div>
+      }
+    </div>
+
+    @if (failures().length > 0) {
+      <ul class="failures">
+        @for (f of failures(); track f.name) {
+          <li>{{ f.name }}: {{ f.error }}</li>
+        }
+      </ul>
+    }
+  </section>
+}

@@ -1,0 +1,12 @@
+<div class="picker" [class.disabled]="disabled()">
+  <label class="chip all" [class.on]="allSelected()">
+    <input type="checkbox" [checked]="allSelected()" [disabled]="disabled()" (change)="toggleAll()" />
+    All
+  </label>
+  @for (s of suppliers(); track s.code) {
+    <label class="chip" [class.on]="isSelected(s.code)">
+      <input type="checkbox" [checked]="isSelected(s.code)" [disabled]="disabled()" (change)="toggle(s.code)" />
+      {{ s.name }}
+    </label>
+  }
+</div>

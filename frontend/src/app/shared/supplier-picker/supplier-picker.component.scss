@@ -1,0 +1,35 @@
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  &.disabled {
+    opacity: 0.6;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  background: var(--surface);
+
+  &.on {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  &.all {
+    font-weight: 600;
+  }
+
+  input {
+    margin: 0;
+  }
+}
