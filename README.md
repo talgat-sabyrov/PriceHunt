@@ -16,6 +16,13 @@ cd backend
 dotnet run --project src/PriceHunt.Api
 ```
 
+Backend unit tests (xUnit + Moq, in `backend/tests/PriceHunt.Business.Tests`):
+
+```
+cd backend
+dotnet test
+```
+
 Frontend (http://localhost:4200):
 
 ```
@@ -124,7 +131,6 @@ History is a query over `SupplierResponses` joined to `Searches`. The date filte
 
 ## What I'd do differently with more time
 
-- Unit tests for the search handler (timeout, cancellation, failing supplier) with a fake clock and fake suppliers, plus a couple of API integration tests.
 - A rate limit / max concurrent searches per connection.
 - Proper time zone handling for the history date filter (now it's UTC dates).
 - Docker compose so both projects start with one command.
