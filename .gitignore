@@ -1,0 +1,17 @@
+# backend
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+.vs/
+*.user
+
+# frontend
+node_modules/
+dist/
+.angular/
+
+.idea/
+.vscode/
+.DS_Store
