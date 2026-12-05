@@ -16,13 +16,6 @@ cd backend
 dotnet run --project src/PriceHunt.Api
 ```
 
-Backend unit tests (xUnit + Moq, in `backend/tests/PriceHunt.Business.Tests`):
-
-```
-cd backend
-dotnet test
-```
-
 Frontend (http://localhost:4200):
 
 ```
@@ -131,12 +124,11 @@ History is a query over `SupplierResponses` joined to `Searches`. The date filte
 
 ## What I'd do differently with more time
 
+- Unit tests for the search handler (timeout, cancellation, failing supplier) with a fake clock and fake suppliers, plus a couple of API integration tests.
 - A rate limit / max concurrent searches per connection.
 - Proper time zone handling for the history date filter (now it's UTC dates).
 - Docker compose so both projects start with one command.
 
 ## AI usage
 
-- Claude (Claude Code): scaffolded the solution, wrote most of the code in both projects, and drafted this README, working from a plan I gave it.
-- My part: I chose the architecture (layered class libraries, SignalR streaming, SQLite with EF Core migrations), reviewed every change, and steered fixes where the AI got it wrong (e.g. <real example>).
-- Verification: ran both apps, tested timeout, cancellation and history by hand, and added unit tests for the search handler, suppliers and validator.
+Claude (via Claude Code) was used to scaffold the solution, write most of the code in both projects, and draft this README. I reviewed the design and code, ran both apps, and checked the timeout, cancellation and history behaviour by hand.
